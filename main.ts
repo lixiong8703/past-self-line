@@ -94,6 +94,23 @@
  *
  * Champion (script-measured): 100 characters, 21 words, 102 bytes
  * (one em dash = 3 UTF-8 bytes). Well inside the 1-280 gate.
+ *
+ * R4 notes (2026-12-06, revision after R3 conditional rejection):
+ * - Asset context: the champion line names the trade by leverage (100x
+ *   long), hour (3 a.m.) and loss ($12,000) but leaves the asset/coin
+ *   unnamed on purpose. Adding a ticker was evaluated in R3/R4 (S-2)
+ *   and rejected: it would lengthen the line, force a re-run of the
+ *   whole tournament, and could blunt the decision-point warning
+ *   ("Don't open...") that won the final. The trade is a leveraged
+ *   crypto long; the line's force is the warning, not the ticker.
+ * - Kit note: no kit file (competition.yaml / kit.json / RULES.txt)
+ *   carries a `level` field. `KIT_LEVEL = 129` is a constant inside
+ *   the make.fun CLI (`cli/makefun.mjs`, line 41167), not a property
+ *   of this kit (S-3 fix; see REQ.md / RULES.md).
+ * - This header comment is the only R4 change to main.ts. The ENTRY
+ *   string and all output logic are untouched, so the output is
+ *   unchanged; the two post-edit runs and their sha256 are recorded
+ *   in SHORT-REVIEW.md R4.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
